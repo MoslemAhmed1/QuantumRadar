@@ -10,6 +10,11 @@ public class SpeedLimitRule implements Rule
 
     public SpeedLimitRule(CarType carType, double maxSpeed, double fee) 
     {
+        if (carType == null)
+            throw new IllegalArgumentException("Car type is required");
+        if (maxSpeed < 0 || fee < 0)
+            throw new IllegalArgumentException("maxSpeed and fee must be non-negative");
+
         this.carType = carType;
         this.maxSpeed = maxSpeed;
         this.fee = fee;

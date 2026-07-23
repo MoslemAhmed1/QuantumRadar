@@ -12,6 +12,13 @@ public class Observation
 
     public Observation(String plateNumber, LocalDate date, CarType carType, double speed, boolean seatbeltFastened) 
     {
+        if (plateNumber == null || plateNumber.isBlank())
+            throw new IllegalArgumentException("Plate number is required");
+        if (carType == null)
+            throw new IllegalArgumentException("Car type is required");
+        if (speed < 0)
+            throw new IllegalArgumentException("Speed cannot be negative");
+        
         this.plateNumber = plateNumber;
         this.date = date;
         this.carType = carType;
